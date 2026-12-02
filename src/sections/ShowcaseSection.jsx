@@ -8,7 +8,7 @@ import ProjectModal from "../components/ProjectModal.jsx";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const [zefet, notify, snakesAndLadders] = projects;
+const [zefet, oneTapShops, snakesAndLadders] = projects;
 
 const ShowcaseSection = () => {
   const sectionRef = useRef(null);
@@ -96,22 +96,23 @@ const ShowcaseSection = () => {
               ref={project3Ref}
               role="button"
               tabIndex={0}
-              onClick={openProject(notify)}
-              onKeyDown={openProjectOnKey(notify)}
+              onClick={openProject(oneTapShops)}
+              onKeyDown={openProjectOnKey(oneTapShops)}
             >
-              <div className="image-wrapper bg-[#242424]">
+              {/* Wide logo: fit it inside the card on the slides' cream colour */}
+              <div className="image-wrapper bg-[#f3f2ee]">
                 <img
-                  src={notify.screenshots[0]}
-                  alt={notify.title}
-                  className="!object-contain"
+                  src={oneTapShops.cover ?? oneTapShops.screenshots[0]}
+                  alt={`${oneTapShops.title} logo`}
+                  className="!object-contain px-10 py-6"
                 />
                 <div className="project-hover-overlay">
                   <span>View Project →</span>
                 </div>
               </div>
-              <h2>{notify.title}</h2>
+              <h2>{oneTapShops.title}</h2>
               <div className="badges">
-                {notify.techStack.slice(0, 4).map((tech) => (
+                {oneTapShops.techStack.slice(0, 4).map((tech) => (
                   <span className="badge" key={tech}>
                     {tech}
                   </span>

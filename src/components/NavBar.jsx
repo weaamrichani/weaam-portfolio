@@ -5,11 +5,15 @@ const NavBar = () => {
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {
+        // React skips the re-render when the value hasn't changed, so this
+        // only does work when crossing the threshold
         const handleScroll = () => {
-            setScrolled(true);
+            setScrolled(window.scrollY > 10);
         }
 
-        window.addEventListener('scroll', handleScroll);
+        handleScroll();
+        // passive: tells the browser we never block scrolling
+        window.addEventListener('scroll', handleScroll, { passive: true });
 
         return () => window.removeEventListener('scroll', handleScroll);
     }, [])

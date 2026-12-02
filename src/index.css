@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap");
 @import "tailwindcss";
 
 :root {
@@ -34,16 +33,9 @@ section {
   .flex-center {
     @apply flex justify-center items-center;
   }
-  .flex-col-center {
-    @apply flex flex-col justify-center items-center;
-  }
 }
 
 @layer components {
-  .padding-x {
-    @apply px-5 md:px-10;
-  }
-
   .padding-x-lg {
     @apply px-5 md:px-20;
   }
@@ -52,33 +44,8 @@ section {
     @apply px-5 md:px-10 md:mt-40 mt-20;
   }
 
-  .mt-responsive {
-    @apply xl:mt-20 md:mt-0 mt-40;
-  }
-
-  /* General Grids */
-  .grid-base {
-    @apply grid grid-cols-1;
-  }
-
-  .grid-2-cols {
-    @apply grid grid-cols-1 md:grid-cols-2 gap-6;
-  }
-
   .grid-3-cols {
     @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6;
-  }
-
-  .grid-3-cols-md-tight {
-    @apply grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-0;
-  }
-
-  .grid-4-cols {
-    @apply grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-7;
-  }
-
-  .grid-12-cols {
-    @apply grid grid-cols-1 xl:grid-cols-12 gap-10;
   }
 
   .hero-layout {
@@ -340,136 +307,346 @@ section {
   /* =========================
     PROJECT MODAL (case study)
     ========================= */
-  .project-modal-overlay {
-    @apply fixed inset-0 z-[100] flex items-center justify-center p-5;
+  .pm-overlay {
+    @apply fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-8;
 
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(6px);
-    animation: modal-fade-in 0.3s ease;
-  }
+    background: rgba(4, 4, 6, 0.72);
+    backdrop-filter: blur(8px);
+    animation: pm-overlay-in 0.35s ease both;
 
-  .project-modal {
-    @apply w-full max-w-4xl max-h-[85vh] overflow-y-auto rounded-2xl relative;
+    &.is-closing {
+      animation: pm-overlay-out 0.22s ease both;
 
-    animation: modal-pop-in 1.1s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-
-  .project-modal-close {
-    @apply absolute top-4 right-4 z-10 size-9 rounded-full flex items-center
-          justify-center bg-black-200 text-white-50 text-2xl leading-none
-          cursor-pointer transition-colors duration-300;
-
-    &:hover {
-      @apply bg-black-50 text-white;
-      color: #00eeff;
-    }
-  }
-
-  .project-modal-media {
-    @apply relative w-full aspect-video bg-black-200 flex items-center justify-center
-          overflow-hidden;
-
-    img {
-      @apply w-full h-full object-contain;
-    }
-  }
-
-  .project-modal-video {
-    @apply w-full h-full;
-  }
-
-  .project-modal-nav {
-    @apply absolute top-1/2 -translate-y-1/2 size-9 rounded-full bg-black-100/80
-          text-white text-xl flex items-center justify-center cursor-pointer
-          transition-colors duration-300;
-
-    &:hover {
-      color: #00eeff;
-    }
-
-    &.prev {
-      @apply left-3;
-    }
-
-    &.next {
-      @apply right-3;
-    }
-  }
-
-  .project-modal-body {
-    @apply p-6 md:p-8 space-y-4;
-
-    h3 {
-      @apply text-2xl md:text-3xl font-bold;
-    }
-  }
-
-  .project-modal-tagline {
-    @apply text-blue-50 text-sm md:text-base;
-  }
-
-  .project-modal-description {
-    @apply text-white-50 leading-relaxed;
-  }
-
-  .project-modal-features {
-    @apply list-disc ms-5 space-y-2 text-white-50;
-  }
-
-  .project-modal-actions {
-    @apply flex flex-wrap gap-4 pt-2;
-  }
-
-  .project-modal-btn {
-    @apply px-5 py-3 rounded-lg border border-blue-100 text-white-50 text-sm
-          md:text-base font-medium transition-colors duration-300;
-
-    &:hover {
-      @apply bg-black-200;
-      color: #00eeff;
-    }
-
-    &.primary {
-      @apply bg-white-50 text-black border-transparent;
-
-      &:hover {
-        color: black;
-        opacity: 0.85;
+      .pm-dialog {
+        animation: pm-dialog-out 0.22s ease-in both;
       }
     }
   }
 
-  @keyframes modal-fade-in {
-    from {
-      opacity: 0;
+  .pm-dialog {
+    @apply relative w-full max-w-4xl max-h-[90vh] overflow-y-auto overflow-x-hidden;
+
+    border-radius: 24px;
+    background: linear-gradient(180deg, #131318 0%, #0b0b0e 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.6),
+      0 40px 120px -20px rgba(0, 0, 0, 0.9),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.15) transparent;
+    animation: pm-dialog-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .pm-close {
+    @apply absolute top-4 right-4 z-20 size-10 rounded-full flex items-center
+          justify-center cursor-pointer text-white;
+
+    background: rgba(10, 10, 14, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    transition:
+      transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.3s ease,
+      border-color 0.3s ease;
+
+    svg {
+      @apply size-4;
     }
-    to {
+
+    &:hover {
+      color: #00eeff;
+      border-color: rgba(0, 238, 255, 0.4);
+      transform: rotate(90deg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #00eeff;
+      outline-offset: 2px;
+    }
+  }
+
+  /* ---------- Media ---------- */
+  .pm-media {
+    @apply relative w-full aspect-video overflow-hidden;
+
+    background: #060608;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    /* Soft fade into the content below */
+    &::after {
+      content: "";
+      @apply absolute inset-x-0 bottom-0 h-16 pointer-events-none;
+      background: linear-gradient(to top, rgba(11, 11, 14, 0.55), transparent);
+    }
+
+    &:hover .pm-nav {
+      opacity: 1;
+    }
+
+    /* Native video controls sit at the bottom: don't shade over them */
+    &.has-video::after {
+      display: none;
+    }
+
+    /* Slides: taller frame on phones, and room below for the dots */
+    &.has-slides {
+      @apply aspect-[4/3] md:aspect-video;
+
+      .pm-slide {
+        padding: 5% 0 13%;
+
+        @media (min-width: 48rem) {
+          padding: 2.5% 0 7%;
+        }
+      }
+    }
+  }
+
+  .pm-media-backdrop {
+    @apply absolute inset-0 w-full h-full object-cover pointer-events-none;
+
+    filter: blur(40px) saturate(1.2);
+    opacity: 0.35;
+    transform: scale(1.2);
+  }
+
+  .pm-slide {
+    @apply absolute inset-0 w-full h-full object-contain;
+
+    padding: 4% 0;
+    opacity: 0;
+    transform: scale(0.985);
+    transition:
+      opacity 0.5s ease,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &.is-active {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  .pm-video {
+    @apply w-full h-full bg-black;
+  }
+
+  .pm-nav {
+    @apply absolute top-1/2 -translate-y-1/2 z-10 size-11 rounded-full flex items-center
+          justify-center cursor-pointer text-white opacity-0;
+
+    background: rgba(10, 10, 14, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(10px);
+    transition:
+      opacity 0.3s ease,
+      color 0.3s ease,
+      border-color 0.3s ease;
+
+    svg {
+      @apply size-5;
+    }
+
+    &:hover {
+      color: #00eeff;
+      border-color: rgba(0, 238, 255, 0.4);
+    }
+
+    &:focus-visible {
+      opacity: 1;
+      outline: 2px solid #00eeff;
+      outline-offset: 2px;
+    }
+
+    &.prev {
+      @apply left-4;
+    }
+
+    &.next {
+      @apply right-4;
+    }
+
+    /* Touch screens have no hover, so always show the arrows */
+    @media (hover: none) {
       opacity: 1;
     }
   }
 
-  @keyframes modal-pop-in {
-    from {
-      opacity: 0;
-      transform: translateY(20px) scale(0.98);
+  .pm-dots {
+    @apply absolute bottom-4 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5
+          px-2.5 py-2 rounded-full;
+
+    background: rgba(10, 10, 14, 0.5);
+    backdrop-filter: blur(10px);
+  }
+
+  .pm-dot {
+    @apply h-1.5 w-1.5 rounded-full cursor-pointer;
+
+    background: rgba(255, 255, 255, 0.35);
+    transition:
+      width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.7);
     }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
+
+    &.is-active {
+      @apply w-5;
+      background: #fff;
     }
   }
 
+  /* ---------- Content ---------- */
+  .pm-body {
+    @apply px-6 pt-7 pb-8 md:px-10 md:pt-9 md:pb-10;
+  }
 
-    .project-modal .badges {
-      display: flex;
-      flex-wrap: wrap;
+  .pm-header {
+    @apply mb-7 md:mb-8;
+
+    h3 {
+      @apply text-3xl md:text-4xl font-semibold text-white;
+      letter-spacing: -0.02em;
+    }
+  }
+
+  .pm-tagline {
+    @apply mt-2 text-base md:text-lg text-blue-50;
+  }
+
+  .pm-grid {
+    @apply grid gap-8 md:gap-12 md:grid-cols-[1.5fr_1fr];
+  }
+
+  .pm-description {
+    @apply text-white-50 leading-relaxed md:text-[17px];
+  }
+
+  .pm-label {
+    @apply mb-4 text-xs font-medium uppercase text-blue-50;
+    letter-spacing: 0.18em;
+  }
+
+  .pm-main .pm-label {
+    @apply mt-8;
+  }
+
+  .pm-features {
+    @apply flex flex-col gap-3.5;
+
+    li {
+      @apply flex items-start gap-3 text-white-50 leading-snug;
+    }
+  }
+
+  .pm-check {
+    @apply mt-px flex size-5 flex-none items-center justify-center rounded-full;
+
+    color: #00eeff;
+    background: rgba(0, 238, 255, 0.1);
+    border: 1px solid rgba(0, 238, 255, 0.25);
+
+    svg {
+      @apply size-3;
+    }
+  }
+
+  .pm-side {
+    @apply md:pl-8 md:border-l;
+    border-color: rgba(255, 255, 255, 0.07);
+  }
+
+  .pm-stack {
+    @apply flex flex-wrap gap-2;
+
+    span {
+      @apply rounded-full px-3 py-1.5 text-sm text-white-50;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+  }
+
+  .pm-actions {
+    @apply mt-8 flex flex-col gap-3;
+  }
+
+  .pm-btn {
+    @apply flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm
+          md:text-base font-medium text-white-50;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease;
+
+    svg {
+      @apply size-4 flex-none;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .project-modal .badges > * {
-      margin-right: 12px;
-      margin-bottom: 8px;
+    &:hover {
+      color: #00eeff;
+      border-color: rgba(0, 238, 255, 0.4);
+      background: rgba(0, 238, 255, 0.05);
     }
 
+    &.primary {
+      @apply text-black border-transparent;
+      background: var(--color-white-50);
+
+      &:hover {
+        color: black;
+        background: #fff;
+
+        svg {
+          transform: translate(2px, -2px);
+        }
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid #00eeff;
+      outline-offset: 2px;
+    }
+  }
+
+  @keyframes pm-overlay-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pm-overlay-out {
+    to {
+      opacity: 0;
+    }
+  }
+
+  @keyframes pm-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+    }
+  }
+
+  @keyframes pm-dialog-out {
+    to {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pm-overlay,
+    .pm-dialog,
+    .pm-slide {
+      animation-duration: 0.01s !important;
+      transition-duration: 0.01s !important;
+    }
+  }
 
   .cta-wrapper {
     @apply relative z-20 cursor-pointer;
@@ -503,10 +680,6 @@ section {
     @apply border border-black-50 bg-black-100;
   }
 
-  .marquee-item {
-    @apply md:w-40 w-32;
-  }
-
   .timeline-wrapper {
     @apply absolute top-0 xl:left-[35.5vw] md:left-10 left-5 h-full flex justify-center;
   }
@@ -521,30 +694,6 @@ section {
 
   .exp-card-wrapper {
     @apply flex flex-col-reverse xl:flex-row xl:gap-20 gap-10 justify-between;
-  }
-
-  .gradient-edge {
-    @apply w-36 h-full absolute bottom-0 z-20;
-  }
-
-  .tech-card-animated-bg {
-    @apply absolute left-0 bottom-[-100%] w-full h-full bg-[#2D3240] group-hover:bottom-0 transition-all duration-700;
-  }
-
-  .tech-card-content {
-    @apply flex flex-col md:justify-center items-center xl:gap-5 xl:h-[50vh] overflow-hidden relative z-10 group-hover:cursor-grab;
-
-    & p {
-      @apply text-lg 2xl:text-2xl pb-5 xl:pb-0 font-semibold text-white-50 text-center;
-    }
-  }
-
-  .tech-grid {
-    @apply grid xl:grid-cols-5 md:grid-cols-3 grid-cols-1 xl:gap-16 md:gap-10 gap-5 mt-16;
-  }
-
-  .tech-icon-wrapper {
-    @apply flex justify-center items-center w-52 h-60 relative;
   }
 
   form {
@@ -646,52 +795,6 @@ section {
   );
 }
 
-.gradient-edge:nth-of-type(1) {
-  left: 0;
-  background: rgb(0, 0, 0);
-  background: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-.gradient-edge:nth-of-type(2) {
-  right: 0;
-  background: linear-gradient(
-    -90deg,
-    rgba(0, 0, 0, 1) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-}
-
-/* marquee */
-.marquee {
-  width: 100dvw;
-  overflow: hidden;
-  position: relative;
-}
-.marquee-box {
-  display: flex;
-  align-items: center;
-  width: 200%;
-  height: 100%;
-  position: absolute;
-  overflow: hidden;
-  animation: marquee 60s linear infinite;
-}
-.marquee-item {
-  float: left;
-}
-@keyframes marquee {
-  0% {
-    left: 0;
-  }
-  100% {
-    left: -100%;
-  }
-}
-/* marquee end */
-
 .card {
   --start: 0;
   position: relative;
@@ -711,7 +814,6 @@ section {
   border-radius: 12px;
   border: 2px solid transparent;
   background: var(--gradient);
-  background-attachment: fixed;
   mask: linear-gradient(#0000, #0000),
     conic-gradient(
       from calc((var(--start) - 15) * 1deg),
@@ -723,18 +825,6 @@ section {
   mask-clip: padding-box, border-box;
   opacity: 0;
   transition: 0.5s ease;
-}
-
-.glow {
-  pointer-events: none;
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  filter: blur(10px);
-  filter: saturate(200);
 }
 
 .card:hover::before {

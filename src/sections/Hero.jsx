@@ -1,9 +1,12 @@
+import { lazy, Suspense } from 'react'
 import { words } from '../constants/index.js'
 import Button from '../components/Button.jsx'
-import HeroExperience from '../components/HeroModels/HeroExperience.jsx'
 import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 
+// three.js is large: load the 3D scene in its own file so the rest of the
+// page shows straight away instead of waiting for it
+const HeroExperience = lazy(() => import('../components/HeroModels/HeroExperience.jsx'))
 
 
 const Hero = () => {
@@ -76,7 +79,9 @@ const Hero = () => {
         {/*RIGHT: 3D MODEL */}
         <figure>
             <div className="hero-3d-layout">
-                <HeroExperience />  
+                <Suspense fallback={null}>
+                    <HeroExperience />
+                </Suspense>
             </div>
         </figure>
       </div>

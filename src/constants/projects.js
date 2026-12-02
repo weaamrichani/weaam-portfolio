@@ -4,8 +4,12 @@
 //
 // `screenshots`: add more image paths here as you capture them
 // (e.g. put files in public/images/projects/<slug>/ and list them).
-// `video`: optional path to an mp4 screen recording (e.g. for Notify) —
-// leave null until you have one.
+// `cover`: optional image for the Work card only (defaults to the first
+// screenshot), e.g. a logo you don't want as a slide in the modal.
+// `video`: optional path to an mp4 screen recording — leave null until you
+// have one (the modal then shows the screenshots instead).
+// `github`: set to null for a private repo; the GitHub button is hidden.
+// `demoLabel`: optional text for the live-link button (default "Live Demo").
 
 const projects = [
   {
@@ -31,27 +35,42 @@ const projects = [
     ],
     github: "https://github.com/weaamrichani/road-damage-lebanon",
     demo: null,
-    screenshots: ["/images/zefet.png"],
+    screenshots: ["/images/zefet.webp"],
     video: "/videos/Zefet_demo.mp4",
   },
   {
-    slug: "notify",
-    title: "Notify",
-    tagline: "A polished Flutter note-taking app",
+    slug: "onetap-shops",
+    title: "OneTap Shops",
+    tagline: "Online ordering for Instagram & WhatsApp shops",
     description:
-      "Notify is a cross-platform note-taking app built with Flutter — create, edit, pin, and favorite notes, with swipe-to-delete, bulk selection, and full light/dark theming that persists between launches.",
+      "OneTap Shops gives small Instagram and WhatsApp sellers their own branded order page, so customers stop ordering through DMs. Customers pick items, check out and follow their order live; the seller runs everything from a dashboard that sends each status update to the customer on WhatsApp, in English or Arabic.",
     features: [
-      "Create, edit, pin, and favorite notes",
-      "Swipe-to-delete with confirmation, plus multi-select bulk delete",
-      "Separate Favorites tab",
-      "Light & dark mode, remembered between launches",
-      "Built-in in-app FAQ",
+      "Branded order page per shop, in English & Arabic (right-to-left)",
+      "Live order tracking, plus a no-login page for delivery drivers",
+      "Seller dashboard: orders, products, stock, delivery areas and discounts",
+      "One-tap WhatsApp updates to customers at every step",
+      "Sales stats and a full Excel export",
     ],
-    techStack: ["Flutter", "Dart", "Provider", "SharedPreferences"],
-    github: "https://github.com/weaamrichani/Notify",
-    demo: null,
-    screenshots: ["/images/NotifyLogo.jpg"],
-    video: "/videos/notify-demo.mp4",
+    techStack: [
+      "Next.js",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "React",
+      "Leaflet",
+      "Web Push",
+    ],
+    github: null, // private repo
+    demo: "https://onetapshops.com",
+    demoLabel: "Visit Live Site",
+    cover: "/images/onetapshops/logo.svg",
+    screenshots: [
+      "/images/onetapshops/20-messages.jpg",
+      "/images/onetapshops/same-order.jpg",
+      "/images/onetapshops/built-for-lebanon.jpg",
+      "/images/onetapshops/we-set-it-up.jpg",
+    ],
+    video: null,
   },
   {
     slug: "snakes-and-ladders",
@@ -76,7 +95,7 @@ const projects = [
     ],
     github: "https://github.com/weaamrichani/snakes-and-ladders",
     demo: "https://snakes-and-ladders-wr4.vercel.app/",
-    screenshots: ["/images/snakes_ladders.png"],
+    screenshots: ["/images/snakes_ladders.webp"],
     video: "/videos/SnakesLadderDemo.mp4",
   },
 ];
